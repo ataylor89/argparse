@@ -119,7 +119,7 @@ public class Rot13 {
                 output = rot13(decoded);
             }
             else {
-                System.out.println("An encrypt or decrypt flag is needed to use the base64 feature");
+                System.err.println("A direction is required for base64 encoding");
                 System.exit(1);
             }
         }
