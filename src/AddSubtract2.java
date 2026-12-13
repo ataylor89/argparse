@@ -38,7 +38,6 @@ public class AddSubtract2 {
     }
 
     public static void main(String[] args) {
-        // We initialize our local variables to null (cf. Rot13.java)
         String message = null;
         List<Integer> key = null;
         String inputfile = null;
