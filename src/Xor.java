@@ -23,7 +23,6 @@ public class Xor {
     }
 
     public static void main(String[] args) {
-        // We initialize our local variables to null (cf. Rot13.java)
         String message = null;
         String key = null;
         String inputfile = null;
@@ -94,7 +93,7 @@ public class Xor {
                 output = xor(decoded, key);
             }
             else {
-                System.out.println("An encrypt or decrypt flag is needed to use the base64 feature");
+                System.out.println("A direction is required for base64 encoding");
                 System.exit(1);
             }
         }
