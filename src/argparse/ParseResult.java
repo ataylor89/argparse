@@ -67,11 +67,12 @@ public class ParseResult {
      * a type argument as soon as you declare a variable of that type.
      *
      * When you use a generic method, you often pass it a type argument when you invoke the method.
-     * For example, when the generic method Types.parse is called, we pass it a type argument. Same with Types.parseList.
+     * For example, when the generic method TypeConverter.converter is called, we pass it a type argument.
+     * Same with TypeConverter.convertToList.
      *
      * But sometimes, the type argument gets passed further on downstream.
-     * For example, the method ParseResult#getParsedOptionValue(String), which accepts one argument, a String,
-     * does not accept a type argument. Instead, it passes a type argument to Types.parse or Types.parseList.
+     * For example, the method ParseResult#getParsedOptionValue(String) does not accept a type argument.
+     * Instead, it passes a type argument to TypeConverter.convert or TypeConverter.convertToList.
      *
      * It took me a long time to wrap my head around the subject :)
      * I think I was able to finally understand it - to a degree - by reading the Java tutorials on generics,
@@ -88,10 +89,10 @@ public class ParseResult {
         else if (type.equals(List.class)) {
             String delimiter = option.getDelimiter();
             Class subType = option.getSubType();
-            return (T) Types.parseList(value, delimiter, subType);
+            return (T) TypeConverter.convertToList(value, delimiter, subType);
         }
         else {
-            return (T) Types.parse(value, type);
+            return (T) TypeConverter.convert(value, type);
         }
     }
 

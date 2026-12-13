@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Types {
+public class TypeConverter {
 
     private static final Set<Class> supportedTypes;
 
@@ -28,7 +28,7 @@ public class Types {
         return supportedTypes.contains(type);
     }
 
-    public static <T> T parse(String arg, Class<T> type) throws ParseException {
+    public static <T> T convert(String arg, Class<T> type) throws ParseException {
         if (arg == null) {
             return null;
         }
@@ -57,21 +57,20 @@ public class Types {
             return type.cast(Boolean.valueOf(arg));
         }
         else {
-            throw new ParseException(
-                String.format("The type %s is not supported by the Type.parse method", type.getName()));
+            throw new ParseException(String.format("The type %s is not supported", type.getName()));
         }
     }
 
-    public static <T> List<T> parseList(String arg, String delimiter, Class<T> type) throws ParseException {
+    public static <T> List<T> convertToList(String arg, String delimiter, Class<T> type) throws ParseException {
         if (arg == null) {
             return null;
         }
         List<T> result = new ArrayList<>();
         try {
             String[] tokens = arg.split(delimiter);
-            Method method = type.getMethod("valueOf", String.class);
             for (String token : tokens) {
-                result.add(type.cast(method.invoke(null, token)));
+                T conversion = convert(token, type);
+                result.add(conversion);
             }
         } catch (Exception e) {
             throw new ParseException("Unable to parse list of type " + type.getName());

@@ -35,11 +35,11 @@ public class Options {
             throw new ParseException("Option shortName and longName are required");
         }
         Class type = option.getType();
-        if (type != null && !Types.supports(type)) {
+        if (type != null && !TypeConverter.supports(type)) {
             throw new ParseException(type.getName() + " is not a supported option type");
         }
         Class subType = option.getSubType();
-        if (subType != null && !Types.supports(subType)) {
+        if (subType != null && !TypeConverter.supports(subType)) {
             throw new ParseException(subType.getName() + " is not a supported option type");
         }
     }
