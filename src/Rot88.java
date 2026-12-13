@@ -39,7 +39,6 @@ public class Rot88 {
     }
 
     public static void main(String[] args) {
-        // We initialize our local variables to null (cf. Rot13.java)
         String message = null;
         String inputfile = null;
         String outputfile = null;
@@ -91,7 +90,7 @@ public class Rot88 {
                 output = rot88(decoded);
             }
             else {
-                System.out.println("An encrypt or decrypt flag is needed to use the base64 feature");
+                System.err.println("A direction is required for base64 encoding");
                 System.exit(1);
             }
         }
