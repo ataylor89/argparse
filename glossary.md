@@ -8,13 +8,13 @@ I thought it would help to compile a glossary of terms.
 
 | Term | Definition | Examples |
 | ---- | ---------- | -------- |
-| Algorithm | An algorithm is a list of instructions | List algorithms (Quicksort, Quickselect, Binary Search), Tree algorithms (Binary search tree, Red-black tree), Graph algorithms (Snakes and ladders), Stack algorithms (mathematical expression parsing and evaluation), Queue algorithms (Priority queue), Cryptography algorithms (AddSubtract, ROT13, ROT88, XOR, RSA), Hash algorithms (MD5, SHA-256) |
+| Algorithm | An algorithm is a list of instructions | List algorithms (Quicksort, Quickselect, Binary Search), Tree algorithms (Binary search tree, Red-black tree), Graph algorithms (Snakes and ladders), Stack algorithms (mathematical expression parsing and evaluation), Cryptography algorithms (AddSubtract, ROT13, ROT88, XOR, RSA), Hash algorithms (MD5, SHA-256) |
 | Binding | A program that interfaces with a program written in another language | Encrypt.java is a Java binding for encrypt.py |
 | Cipher | A cipher is a cryptography algorithm. A cipher is an algorithm for encrypting or decrypting a message. | AddSubtract, ROT13, ROT88, XOR, RSA |
 | Ciphertext | An encrypted message; encrypted information ||
 | Computer | A computer is a machine that can be programmed. A basic computer includes a processor, memory, and a terminal. The processor fetches instructions from memory, decodes them, and then executes the instructions (a cycle called fetch-decode-execute). The terminal is used to interact with the user (read user input and display output to the user). | Laptop computer, desktop computer, tablet computer, cell phone, mobile device, smart TV, embedded computer, supercomputer, server, mainframe |
 | Cryptography | Cryptography is the study of encryption and decryption. (Etymology: from the Ancient Greek words kruptos, which means "hidden" or "secret", and graphe, which means "writing".)| AddSubtract, ROT13, ROT88, XOR, RSA |
-| Data structure | A data structure is a strategy for storing data | Arrays, lists (e.g. Python's built-in list type), linked lists, stacks, queues, maps, hash maps (e.g. java.util.HashMap), tree maps (e.g. java.util.TreeMap, which is based on a red-black tree), dictionaries (e.g. Python's built-in dict type), binary search trees, red-black trees, priority queues, graphs |
+| Data structure | A data structure is a strategy for storing data | Arrays, lists (Python's built-in list type), linked lists, stacks, queues, maps, hash maps (java.util.HashMap), tree maps (java.util.TreeMap, which is based on a red-black tree), dictionaries (Python's built-in dict type), binary search trees, red-black trees, graphs |
 | Decode | To convert code into human-readable data | ASCII, Unicode, Base64 |
 | Encode | To convert human-readable data into code | ASCII, Unicode, Base64 |
 | Hash function | (1) A hash function is an algorithm that accepts an input of any size and produces a fixed-size output (2) A hash function is an algorithm that accepts a variable-size input and produces a fixed-size output | MD5, SHA-256 |
