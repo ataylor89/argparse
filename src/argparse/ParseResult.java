@@ -16,7 +16,7 @@ public class ParseResult {
     }
 
     public String getPositionalArg(int index, String defaultValue) {
-        if (positionalArgs.isEmpty()) {
+        if (index < 0 || index >= positionalArgs.size()) {
             return defaultValue;
         }
         PositionalArg positionalArg = positionalArgs.get(index);
@@ -30,7 +30,7 @@ public class ParseResult {
 
     @SuppressWarnings("unchecked")
     public <T> T getParsedPositionalArg(int index, T defaultValue) throws ParseException {
-        if (positionalArgs.isEmpty()) {
+        if (index < 0 || index >= positionalArgs.size()) {
             return defaultValue;
         }
         PositionalArg positionalArg = positionalArgs.get(index);
