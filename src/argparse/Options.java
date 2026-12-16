@@ -12,14 +12,6 @@ public class Options {
         options = new HashMap<>();
     }
 
-    public void setOptions(Map<String, Option> options) {
-        this.options = options;
-    }
-
-    public Map<String, Option> getOptions() {
-        return options;
-    }
-
     public void addOption(Option option) throws ParseException {
         validate(option);
         String shortName = option.getShortName();
