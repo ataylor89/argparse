@@ -11,6 +11,7 @@ public class Option {
         private Class type;
         private Class subType;
         private String description;
+        private String value;
 
         private Builder() {
             this.type = String.class;
@@ -52,6 +53,11 @@ public class Option {
             return this;
         }
 
+        public Builder value(String value) {
+            this.value = value;
+            return this;
+        }
+
         public Option build() {
             return new Option(this);
         }
@@ -78,9 +84,10 @@ public class Option {
         this.type = builder.type;
         this.subType = builder.subType;
         this.description = builder.description;
+        this.value = builder.value;
     }
 
-    public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) {
+    public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) {
         this.shortName = shortName;
         this.longName = longName;
         this.hasArg = hasArg;
@@ -88,6 +95,7 @@ public class Option {
         this.type = type;
         this.subType = subType;
         this.description = description;
+        this.value = value;
     }
 
     public void setShortName(String shortName) {

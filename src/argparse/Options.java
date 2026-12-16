@@ -20,16 +20,20 @@ public class Options {
         options.put(longName, option);
     }
 
+    public void addOption(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) throws ParseException {
+        addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description, value));
+    }
+
     public void addOption(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description));
+        addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description, null));
     }
 
     public void addOption(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, null, type, null, description));
+        addOption(new Option(shortName, longName, hasArg, null, type, null, description, null));
     }
 
     public void addOption(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, null, String.class, null, description));
+        addOption(new Option(shortName, longName, hasArg, null, String.class, null, description, null));
     }
 
     public boolean hasOption(String name) {
