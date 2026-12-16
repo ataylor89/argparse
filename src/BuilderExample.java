@@ -24,62 +24,62 @@ public class BuilderExample {
         try {
             ArgumentParser parser = new ArgumentParser();
             Options options = new Options();
-            options.addOption(Option.builder()
-                                .shortName("k")
-                                .longName("key")
-                                .hasArg(true)
-                                .delimiter(",")
-                                .type(List.class)
-                                .subType(Integer.class)
-                                .description("Multi-integer key")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("i")
-                                .longName("inputfile")
-                                .hasArg(true)
-                                .description("Path to input file")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("o")
-                                .longName("outputfile")
-                                .hasArg(true)
-                                .description("Path to output file")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("b64")
-                                .longName("base64")
-                                .hasArg(false)
-                                .type(Boolean.class)
-                                .description("Base64 encoding/decoding")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("e")
-                                .longName("encrypt")
-                                .hasArg(false)
-                                .type(Boolean.class)
-                                .description("Encrypt")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("d")
-                                .longName("decrypt")
-                                .hasArg(false)
-                                .type(Boolean.class)
-                                .description("Decrypt")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("h")
-                                .longName("help")
-                                .hasArg(false)
-                                .type(Boolean.class)
-                                .description("Help menu")
-                                .build());
-            options.addOption(Option.builder()
-                                .shortName("v")
-                                .longName("verbose")
-                                .hasArg(false)
-                                .type(Boolean.class)
-                                .description("Verbose mode")
-                                .build());
+            options.add(Option.builder()
+                            .shortName("k")
+                            .longName("key")
+                            .hasArg(true)
+                            .delimiter(",")
+                            .type(List.class)
+                            .subType(Integer.class)
+                            .description("Multi-integer key")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("i")
+                            .longName("inputfile")
+                            .hasArg(true)
+                            .description("Path to input file")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("o")
+                            .longName("outputfile")
+                            .hasArg(true)
+                            .description("Path to output file")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("b64")
+                            .longName("base64")
+                            .hasArg(false)
+                            .type(Boolean.class)
+                            .description("Base64 encoding/decoding")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("e")
+                            .longName("encrypt")
+                            .hasArg(false)
+                            .type(Boolean.class)
+                            .description("Encrypt")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("d")
+                            .longName("decrypt")
+                            .hasArg(false)
+                            .type(Boolean.class)
+                            .description("Decrypt")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("h")
+                            .longName("help")
+                            .hasArg(false)
+                            .type(Boolean.class)
+                            .description("Help menu")
+                            .build());
+            options.add(Option.builder()
+                            .shortName("v")
+                            .longName("verbose")
+                            .hasArg(false)
+                            .type(Boolean.class)
+                            .description("Verbose mode")
+                            .build());
             ParseResult result = parser.parse(options, args);
             message = result.getPositionalArg(0);
             key = result.getParsedOptionValue("key");

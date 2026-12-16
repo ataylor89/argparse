@@ -12,7 +12,7 @@ public class Options {
         options = new HashMap<>();
     }
 
-    public void addOption(Option option) throws ParseException {
+    public void add(Option option) throws ParseException {
         validate(option);
         String shortName = option.getShortName();
         String longName = option.getLongName();
@@ -20,38 +20,38 @@ public class Options {
         options.put(longName, option);
     }
 
-    public void addOption(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description, value));
+    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) throws ParseException {
+        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, value));
     }
 
-    public void addOption(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description, null));
+    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
+        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, null));
     }
 
-    public void addOption(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, null, type, null, description, null));
+    public void add(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
+        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, null));
     }
 
-    public void addOption(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, null, String.class, null, description, null));
+    public void add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
+        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, null));
     }
 
-    public boolean hasOption(String name) {
+    public boolean has(String name) {
         return options.containsKey(name);
     }
 
-    public Option getOption(String name) throws ParseException {
+    public Option get(String name) throws ParseException {
         if (!options.containsKey(name)) {
             throw new ParseException("Unknown option: " + name);
         }
         return options.get(name);
     }
 
-    public int getCount() {
+    public int count() {
         return (int) options.values().stream().distinct().count();
     }
 
-    public List<Option> getDistinct() {
+    public List<Option> distinct() {
         return options.values().stream().distinct().toList();
     }
 

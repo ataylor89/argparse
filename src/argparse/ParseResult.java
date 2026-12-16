@@ -7,43 +7,54 @@ import java.util.Map;
 
 public class ParseResult {
 
-    private List<String> positionalArgs;
+    private PositionalArgs positionalArgs;
     private Options options;
 
-    public ParseResult(List<String> positionalArgs, Options options) {
+    public ParseResult(PositionalArgs positionalArgs, Options options) {
         this.positionalArgs = positionalArgs;
         this.options = options;
     }
 
-    public void setPositionalArgs(List<String> positionalArgs) {
-        this.positionalArgs = positionalArgs;
-    }
-
-    public List<String> getPositionalArgs() {
-        return positionalArgs;
-    }
-
-    public void setOptions(Options options) {
-        this.options = options;        
-    }
-
-    public Options getOptions() {
-        return options;
+    public String getPositionalArg(int index, String defaultValue) {
+        if (positionalArgs.isEmpty()) {
+            return defaultValue;
+        }
+        PositionalArg positionalArg = positionalArgs.get(index);
+        String value = positionalArg.getValue();
+        return value == null ? defaultValue : value;
     }
 
     public String getPositionalArg(int index) {
-        if (index < positionalArgs.size()) {
-            return positionalArgs.get(index);
-        }
-        return null;
+        return getPositionalArg(index, null);
     }
 
-    public Option getOption(String name) throws ParseException {
-        return options.getOption(name);
+    @SuppressWarnings("unchecked")
+    public <T> T getParsedPositionalArg(int index, T defaultValue) throws ParseException {
+        if (positionalArgs.isEmpty()) {
+            return defaultValue;
+        }
+        PositionalArg positionalArg = positionalArgs.get(index);
+        String value = positionalArg.getValue();
+        Class type = positionalArg.getType();
+        if (value == null) {
+            return defaultValue;
+        }
+        else if (type.equals(List.class)) {
+            String delimiter = positionalArg.getDelimiter();
+            Class subType = positionalArg.getSubType();
+            return (T) TypeConverter.convertToList(value, delimiter, subType);
+        }
+        else {
+            return (T) TypeConverter.convert(value, type);
+        }
+    }
+
+    public <T> T getParsedPositionalArg(int index) throws ParseException {
+        return getParsedPositionalArg(index, null);
     }
 
     public String getOptionValue(String name, String defaultValue) throws ParseException {
-        Option option = getOption(name);
+        Option option = options.get(name);
         String value = option.getValue();
         return value == null ? defaultValue : value;
     }
@@ -80,7 +91,7 @@ public class ParseResult {
      */
     @SuppressWarnings("unchecked")
     public <T> T getParsedOptionValue(String name, T defaultValue) throws ParseException {
-        Option option = getOption(name);
+        Option option = options.get(name);
         String value = option.getValue();
         Class type = option.getType();
         if (value == null) {
@@ -105,14 +116,15 @@ public class ParseResult {
         StringBuilder builder = new StringBuilder();
         builder.append("Positional args\n");
         for (int i = 0; i < positionalArgs.size(); i++) {
-            String arg = positionalArgs.get(i);
-            builder.append("Arg ").append(i).append(": ").append(arg);
+            PositionalArg positionalArg = positionalArgs.get(i);
+            String value = positionalArg.getValue();
+            builder.append("Arg ").append(i).append(": ").append(value);
             if (i + 1 < positionalArgs.size()) {
                 builder.append("\n");
             }
         }
         builder.append("\n\n").append("Options\n");
-        List<Option> optionList = options.getDistinct();
+        List<Option> optionList = options.distinct();
         int size = optionList.size();
         for (int i = 0; i < size; i++) {
             String name = optionList.get(i).getLongName();
