@@ -48,12 +48,12 @@ public class AddSubtract2 {
         try {
             ArgumentParser parser = new ArgumentParser();
             Options options = new Options();
-            options.addOption("k", "key", true, ",", List.class, Integer.class, "Multi-integer key");
-            options.addOption("i", "inputfile", true, "Path to input file");
-            options.addOption("o", "outputfile", true, "Path to output file");
-            options.addOption("b64", "base64", false, Boolean.class, "Base64 encoding/decoding");
-            options.addOption("e", "encrypt", false, Boolean.class, "Encrypt");
-            options.addOption("d", "decrypt", false, Boolean.class, "Decrypt");
+            options.add("k", "key", true, ",", List.class, Integer.class, "Multi-integer key");
+            options.add("i", "inputfile", true, "Path to input file");
+            options.add("o", "outputfile", true, "Path to output file");
+            options.add("b64", "base64", false, Boolean.class, "Base64 encoding/decoding");
+            options.add("e", "encrypt", false, Boolean.class, "Encrypt");
+            options.add("d", "decrypt", false, Boolean.class, "Decrypt");
             ParseResult result = parser.parse(options, args);
             message = result.getPositionalArg(0);
             key = result.getParsedOptionValue("key");

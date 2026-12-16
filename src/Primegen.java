@@ -96,7 +96,7 @@ public class Primegen {
         try {
             ArgumentParser parser = new ArgumentParser();
             Options options = new Options();
-            options.addOption("o", "outputfile", true, "Path to output file");
+            options.add("o", "outputfile", true, "Path to output file");
             ParseResult result = parser.parse(options, args);
             count = Integer.parseInt(result.getPositionalArg(0));
             outputfile = result.getParsedOptionValue("outputfile");
