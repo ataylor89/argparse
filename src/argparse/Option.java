@@ -90,18 +90,6 @@ public class Option {
         this.description = description;
     }
 
-    public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, String description) {
-        this(shortName, longName, hasArg, delimiter, type, String.class, description);
-    }
-
-    public Option(String shortName, String longName, boolean hasArg, Class type, String description) {
-        this(shortName, longName, hasArg, null, type, null, description);
-    }
-
-    public Option(String shortName, String longName, boolean hasArg, String description) {
-        this(shortName, longName, hasArg, null, String.class, null, description);
-    }
-
     public void setShortName(String shortName) {
         this.shortName = shortName;
     }

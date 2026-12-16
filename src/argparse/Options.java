@@ -28,32 +28,16 @@ public class Options {
         options.put(longName, option);
     }
 
-    private void validate(Option option) throws ParseException {
-        String shortName = option.getShortName();
-        String longName = option.getLongName();
-        if (shortName == null || longName == null || shortName.isBlank() || longName.isBlank()) {
-            throw new ParseException("Option shortName and longName are required");
-        }
-        Class type = option.getType();
-        if (type != null && !TypeConverter.supports(type)) {
-            throw new ParseException(type.getName() + " is not a supported option type");
-        }
-        Class subType = option.getSubType();
-        if (subType != null && !TypeConverter.supports(subType)) {
-            throw new ParseException(subType.getName() + " is not a supported option type");
-        }
-    }
-
     public void addOption(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
         addOption(new Option(shortName, longName, hasArg, delimiter, type, subType, description));
     }
 
     public void addOption(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, type, description));
+        addOption(new Option(shortName, longName, hasArg, null, type, null, description));
     }
 
     public void addOption(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        addOption(new Option(shortName, longName, hasArg, description));
+        addOption(new Option(shortName, longName, hasArg, null, String.class, null, description));
     }
 
     public boolean hasOption(String name) {
@@ -73,5 +57,21 @@ public class Options {
 
     public List<Option> getDistinct() {
         return options.values().stream().distinct().toList();
+    }
+
+    private void validate(Option option) throws ParseException {
+        String shortName = option.getShortName();
+        String longName = option.getLongName();
+        if (shortName == null || longName == null || shortName.isBlank() || longName.isBlank()) {
+            throw new ParseException("Option shortName and longName are required");
+        }
+        Class type = option.getType();
+        if (type != null && !TypeConverter.supports(type)) {
+            throw new ParseException(type.getName() + " is not a supported option type");
+        }
+        Class subType = option.getSubType();
+        if (subType != null && !TypeConverter.supports(subType)) {
+            throw new ParseException(subType.getName() + " is not a supported option type");
+        }
     }
 }
