@@ -6,10 +6,11 @@ import java.util.List;
 public class PositionalArgs {
 
     private List<PositionalArg> positionalArgs;
-    public static final String defaultDelimiter = " ";
+    private String defaultDelimiter;
 
     public PositionalArgs() {
         positionalArgs = new ArrayList<>();
+        defaultDelimiter = " ";
     }
 
     public void add(PositionalArg positionalArg) throws ParseException {
@@ -77,5 +78,13 @@ public class PositionalArgs {
                 throw new ParseException("Positional arg \"" + name + "\" is required");
             }
         }
+    }
+
+    public void setDefaultDelimiter(String defaultDelimiter) {
+        this.defaultDelimiter = defaultDelimiter;
+    }
+
+    public String getDefaultDelimiter() {
+        return defaultDelimiter;
     }
 }

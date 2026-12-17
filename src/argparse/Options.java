@@ -7,10 +7,11 @@ import java.util.Map;
 public class Options {
 
     private Map<String, Option> options;
-    public static final String defaultDelimiter = " ";
+    private String defaultDelimiter;
 
     public Options() {
         options = new HashMap<>();
+        defaultDelimiter = " ";
     }
 
     public void add(Option option) throws ParseException {
@@ -89,5 +90,13 @@ public class Options {
                 throw new ParseException("Option \"" + name + "\" is required");
             }
         }
+    }
+
+    public void setDefaultDelimiter(String defaultDelimiter) {
+        this.defaultDelimiter = defaultDelimiter;
+    }
+
+    public String getDefaultDelimiter() {
+        return defaultDelimiter;
     }
 }
