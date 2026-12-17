@@ -41,11 +41,11 @@ public class Options {
     }
 
     public void add(String shortName, String longName, boolean hasArg, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, required, null));
+        add(new Option(shortName, longName, hasArg, " ", String.class, String.class, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, false, null));
+        add(new Option(shortName, longName, hasArg, " ", String.class, String.class, description, false, null));
     }
 
     public boolean has(String name) {
