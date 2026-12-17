@@ -6,7 +6,7 @@ import java.util.List;
 public class PositionalArgs {
 
     private List<PositionalArg> positionalArgs;
-    private static final String defaultDelimiter = " ";
+    public static final String defaultDelimiter = " ";
 
     public PositionalArgs() {
         positionalArgs = new ArrayList<>();
@@ -57,7 +57,7 @@ public class PositionalArgs {
         return positionalArgs.isEmpty();
     }
 
-    public void validate(PositionalArg positionalArg) throws ParseException {
+    private void validate(PositionalArg positionalArg) throws ParseException {
         Class type = positionalArg.getType();
         if (type != null && !TypeConverter.supports(type)) {
             throw new ParseException(type.getName() + " is not a supported argument type");

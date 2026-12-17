@@ -7,7 +7,7 @@ import java.util.Map;
 public class Options {
 
     private Map<String, Option> options;
-    private static final String defaultDelimiter = " ";
+    public static final String defaultDelimiter = " ";
 
     public Options() {
         options = new HashMap<>();
@@ -64,7 +64,7 @@ public class Options {
         return options.values().stream().distinct().toList();
     }
 
-    public void validate(Option option) throws ParseException {
+    private void validate(Option option) throws ParseException {
         String shortName = option.getShortName();
         String longName = option.getLongName();
         if (shortName == null || longName == null || shortName.isBlank() || longName.isBlank()) {
