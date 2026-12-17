@@ -60,7 +60,7 @@ public class Options {
     }
 
     public List<Option> toList() {
-        return options.values().stream().toList();
+        return options.values().stream().distinct().toList();
     }
 
     public void validate(Option option) throws ParseException {
