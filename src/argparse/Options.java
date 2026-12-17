@@ -7,6 +7,7 @@ import java.util.Map;
 public class Options {
 
     private Map<String, Option> options;
+    private static final String defaultDelimiter = " ";
 
     public Options() {
         options = new HashMap<>();
@@ -33,19 +34,19 @@ public class Options {
     }
 
     public void add(String shortName, String longName, boolean hasArg, Class type, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, required, null));
+        add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, false, null));
+        add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, false, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, " ", String.class, String.class, description, required, null));
+        add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, " ", String.class, String.class, description, false, null));
+        add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, false, null));
     }
 
     public boolean has(String name) {

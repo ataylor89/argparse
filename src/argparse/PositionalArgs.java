@@ -6,6 +6,7 @@ import java.util.List;
 public class PositionalArgs {
 
     private List<PositionalArg> positionalArgs;
+    private static final String defaultDelimiter = " ";
 
     public PositionalArgs() {
         positionalArgs = new ArrayList<>();
@@ -33,15 +34,15 @@ public class PositionalArgs {
     }
 
     public void add(String name, Class type, String description, boolean required) throws ParseException {
-        add(new PositionalArg(name, " ", type, String.class, description, required, null));
+        add(new PositionalArg(name, defaultDelimiter, type, String.class, description, required, null));
     }
 
     public void add(String name, Class type, String description) throws ParseException {
-        add(new PositionalArg(name, " ", type, String.class, description, false, null));
+        add(new PositionalArg(name, defaultDelimiter, type, String.class, description, false, null));
     }
 
     public void add(String value) throws ParseException {
-        add(new PositionalArg(null, " ", String.class, String.class, null, false, value));
+        add(new PositionalArg(null, defaultDelimiter, String.class, String.class, null, false, value));
     }
 
     public PositionalArg get(int index) {
