@@ -21,7 +21,7 @@ public class AddNumbers {
             ArgumentParser parser = new ArgumentParser();
             ArgSpec argSpec = new ArgSpec();
             PositionalArgs positionalArgs = argSpec.getPositionalArgs();
-            positionalArgs.add("numbers", List.class, Double.class, ",", "List of numbers", true);
+            positionalArgs.add("numbers", ",", List.class, Double.class, "List of numbers", true);
             ParseResult result = parser.parse(argSpec, args);
             numbers = result.getParsedPositionalArg(0);
         } catch (Exception e) {

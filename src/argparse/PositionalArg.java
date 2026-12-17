@@ -5,9 +5,9 @@ public class PositionalArg {
     public static class Builder {
 
         private String name;
+        private String delimiter;
         private Class type;
         private Class subType;
-        private String delimiter;
         private String description;
         private boolean required;
         private String value;
@@ -22,6 +22,11 @@ public class PositionalArg {
             return this;
         }
 
+        public Builder delimiter(String delimiter) {
+            this.delimiter = delimiter;
+            return this;
+        }
+
         public Builder type(Class type) {
             this.type = type;
             return this;
@@ -29,11 +34,6 @@ public class PositionalArg {
 
         public Builder subType(Class subType) {
             this.subType = subType;
-            return this;
-        }
-
-        public Builder delimiter(String delimiter) {
-            this.delimiter = delimiter;
             return this;
         }
 
@@ -62,28 +62,28 @@ public class PositionalArg {
     }
 
     private String name;
+    private String delimiter;
     private Class type;
     private Class subType;
-    private String delimiter;
     private String description;
     private boolean required;
     private String value;
 
     private PositionalArg(Builder builder) {
         this.name = builder.name;
+        this.delimiter = builder.delimiter;
         this.type = builder.type;
         this.subType = builder.subType;
-        this.delimiter = builder.delimiter;
         this.description = builder.description;
         this.required = required;
         this.value = builder.value;
     }
 
-    public PositionalArg(String name, Class type, Class subType, String delimiter, String description, Boolean required, String value) {
+    public PositionalArg(String name, String delimiter, Class type, Class subType, String description, Boolean required, String value) {
         this.name = name;
+        this.delimiter = delimiter;
         this.type = type;
         this.subType = subType;
-        this.delimiter = delimiter;
         this.description = description;
         this.required = required;
         this.value = value;
@@ -95,6 +95,14 @@ public class PositionalArg {
 
     public String getName() {
         return name;
+    }
+
+    public void setDelimiter(String delimiter) {
+        this.delimiter = delimiter;
+    }
+
+    public String getDelimiter() {
+        return delimiter;
     }
 
     public void setType(Class type) {
@@ -111,14 +119,6 @@ public class PositionalArg {
 
     public Class getSubType() {
         return subType;
-    }
-
-    public void setDelimiter(String delimiter) {
-        this.delimiter = delimiter;
-    }
-
-    public String getDelimiter() {
-        return delimiter;
     }
 
     public void setDescription(String description) {
