@@ -28,10 +28,6 @@ public class AddNumbers {
             System.out.println(e.getMessage());
             System.exit(1);
         }
-        if (numbers == null) {
-            System.out.println("A list of numbers is required");
-            System.exit(1);
-        }
         Double sum = add(numbers);
         System.out.println(sum);
     }
