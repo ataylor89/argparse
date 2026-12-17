@@ -4,10 +4,12 @@ public class PositionalArg {
 
     public static class Builder {
 
-        private String description;
-        private String delimiter;
+        private String name;
         private Class type;
         private Class subType;
+        private String delimiter;
+        private String description;
+        private boolean required;
         private String value;
 
         private Builder() {
@@ -15,13 +17,8 @@ public class PositionalArg {
             this.subType = String.class;
         }
 
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder delimiter(String delimiter) {
-            this.delimiter = delimiter;
+        public Builder name(String name) {
+            this.name = name;
             return this;
         }
 
@@ -32,6 +29,21 @@ public class PositionalArg {
 
         public Builder subType(Class subType) {
             this.subType = subType;
+            return this;
+        }
+
+        public Builder delimiter(String delimiter) {
+            this.delimiter = delimiter;
+            return this;
+        }
+
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+
+        public Builder required(boolean required) {
+            this.required = required;
             return this;
         }
 
@@ -49,43 +61,40 @@ public class PositionalArg {
         return new Builder();
     }
 
-    private String description;
-    private String delimiter;
+    private String name;
     private Class type;
     private Class subType;
+    private String delimiter;
+    private String description;
+    private boolean required;
     private String value;
 
     private PositionalArg(Builder builder) {
-        this.value = builder.value;
-        this.description = builder.description;
-        this.delimiter = builder.delimiter;
+        this.name = builder.name;
         this.type = builder.type;
         this.subType = builder.subType;
+        this.delimiter = builder.delimiter;
+        this.description = builder.description;
+        this.required = required;
         this.value = builder.value;
     }
 
-    public PositionalArg(String description, String delimiter, Class type, Class subType, String value) {
-        this.description = description;
-        this.delimiter = delimiter;
+    public PositionalArg(String name, Class type, Class subType, String delimiter, String description, Boolean required, String value) {
+        this.name = name;
         this.type = type;
         this.subType = subType;
+        this.delimiter = delimiter;
+        this.description = description;
+        this.required = required;
         this.value = value;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDelimiter(String delimiter) {
-        this.delimiter = delimiter;
-    }
-
-    public String getDelimiter() {
-        return delimiter;
+    public String getName() {
+        return name;
     }
 
     public void setType(Class type) {
@@ -102,6 +111,30 @@ public class PositionalArg {
 
     public Class getSubType() {
         return subType;
+    }
+
+    public void setDelimiter(String delimiter) {
+        this.delimiter = delimiter;
+    }
+
+    public String getDelimiter() {
+        return delimiter;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setRequired(boolean required) {
+        this.required = required;
+    }
+
+    public boolean isRequired() {
+        return required;
     }
 
     public void setValue(String value) {

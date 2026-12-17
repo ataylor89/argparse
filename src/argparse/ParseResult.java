@@ -124,7 +124,7 @@ public class ParseResult {
             }
         }
         builder.append("\n\n").append("Options\n");
-        List<Option> optionList = options.distinct();
+        List<Option> optionList = options.toList();
         int size = optionList.size();
         for (int i = 0; i < size; i++) {
             String name = optionList.get(i).getLongName();

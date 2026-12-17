@@ -26,7 +26,7 @@ public class AddNumbers2 {
             ArgumentParser parser = new ArgumentParser();
             ArgSpec argSpec = new ArgSpec();
             PositionalArgs positionalArgs = argSpec.getPositionalArgs();
-            positionalArgs.add("Numbers", ",", List.class, Double.class); 
+            positionalArgs.add("numbers", List.class, Double.class, ",", "List of numbers", true);
             Options options = argSpec.getOptions();
             options.add("o", "outputfile", true, "Path to output file");
             ParseResult result = parser.parse(argSpec, args);

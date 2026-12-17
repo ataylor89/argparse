@@ -16,24 +16,32 @@ public class PositionalArgs {
         positionalArgs.add(positionalArg);
     }
 
-    public void add(String description, String delimiter, Class type, Class subType, String value) throws ParseException {
-        add(new PositionalArg(description, delimiter, type, subType, value));
+    public void add(String name, Class type, Class subType, String delimiter, String description, boolean required, String value) throws ParseException {
+        add(new PositionalArg(name, type, subType, delimiter, description, required, value));
     }
 
-    public void add(String description, String delimiter, Class type, Class subType) throws ParseException {
-        add(new PositionalArg(description, delimiter, type, subType, null));
+    public void add(String name, Class type, Class subType, String delimiter, String description, String value) throws ParseException {
+        add(new PositionalArg(name, type, subType, delimiter, description, false, value));
     }
 
-    public void add(String description, Class type, Class subType) throws ParseException {
-        add(new PositionalArg(description, " ", type, subType, null));
+    public void add(String name, Class type, Class subType, String delimiter, String description, boolean required) throws ParseException {
+        add(new PositionalArg(name, type, subType, delimiter, description, required, null));
     }
 
-    public void add(String description, Class type) throws ParseException {
-        add(new PositionalArg(description, " ", type, String.class, null));
+    public void add(String name, Class type, Class subType, String delimiter, String description) throws ParseException {
+        add(new PositionalArg(name, type, subType, delimiter, description, false, null));
     }
 
-    public void add(String description) throws ParseException {
-        add(new PositionalArg(description, " ", String.class, String.class, null));
+    public void add(String name, Class type, String description, boolean required) throws ParseException {
+        add(new PositionalArg(name, type, String.class, " ", description, required, null));
+    }
+
+    public void add(String name, Class type, String description) throws ParseException {
+        add(new PositionalArg(name, type, String.class, " ", description, false, null));
+    }
+
+    public void add(String value) throws ParseException {
+        add(new PositionalArg(null, String.class, null, null, null, false, value));
     }
 
     public PositionalArg get(int index) {
@@ -48,7 +56,7 @@ public class PositionalArgs {
         return positionalArgs.isEmpty();
     }
 
-    private void validate(PositionalArg positionalArg) throws ParseException {
+    public void validate(PositionalArg positionalArg) throws ParseException {
         Class type = positionalArg.getType();
         if (type != null && !TypeConverter.supports(type)) {
             throw new ParseException(type.getName() + " is not a supported argument type");
@@ -56,6 +64,17 @@ public class PositionalArgs {
         Class subType = positionalArg.getSubType();
         if (subType != null && !TypeConverter.supports(subType)) {
             throw new ParseException(subType.getName() + " is not a supported argument type");
+        }
+    }
+
+    public void checkRequired() throws ParseException {
+        for (PositionalArg positionalArg : positionalArgs) {
+            String name = positionalArg.getName();
+            String value = positionalArg.getValue();
+            boolean required = positionalArg.isRequired();
+            if (required && value == null) {
+                throw new ParseException("Positional arg \"" + name + "\" is required");
+            }
         }
     }
 }

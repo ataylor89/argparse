@@ -24,7 +24,7 @@ public class ArgumentParser {
                 }
             }
             else {
-                positionalArgs.add(null, null, String.class, null, args[index]);
+                positionalArgs.add(args[index]);
             }
             index++;
             if (skipNext) {
@@ -32,6 +32,7 @@ public class ArgumentParser {
                 skipNext = false;
             }
         }
+        options.checkRequired();
         return new ParseResult(positionalArgs, options);
     }
 
@@ -59,7 +60,7 @@ public class ArgumentParser {
                     positionalArgs.get(index).setValue(args[index]);
                 }
                 else {
-                    positionalArgs.add(null, null, String.class, null, args[index]);
+                    positionalArgs.add(args[index]);
                 }
             }
             index++;
@@ -68,6 +69,8 @@ public class ArgumentParser {
                 skipNext = false;
             }
         }
+        positionalArgs.checkRequired();
+        options.checkRequired();
         return new ParseResult(positionalArgs, options);
     }
 }

@@ -11,6 +11,7 @@ public class Option {
         private Class type;
         private Class subType;
         private String description;
+        private boolean required;
         private String value;
 
         private Builder() {
@@ -53,6 +54,11 @@ public class Option {
             return this;
         }
 
+        public Builder required(boolean required) {
+            this.required = required;
+            return this;
+        }
+
         public Builder value(String value) {
             this.value = value;
             return this;
@@ -74,6 +80,7 @@ public class Option {
     private Class type;
     private Class subType;
     private String description;
+    private boolean required;
     private String value;
 
     private Option(Builder builder) {
@@ -84,10 +91,11 @@ public class Option {
         this.type = builder.type;
         this.subType = builder.subType;
         this.description = builder.description;
+        this.required = required;
         this.value = builder.value;
     }
 
-    public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) {
+    public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required, String value) {
         this.shortName = shortName;
         this.longName = longName;
         this.hasArg = hasArg;
@@ -95,6 +103,7 @@ public class Option {
         this.type = type;
         this.subType = subType;
         this.description = description;
+        this.required = required;
         this.value = value;
     }
 
@@ -152,6 +161,14 @@ public class Option {
 
     public String getDescription() {
         return description;
+    }
+
+    public void setRequired(boolean required) {
+        this.required = required;
+    }
+
+    public boolean isRequired() {
+        return required;
     }
 
     public void setValue(String value) {

@@ -20,20 +20,32 @@ public class Options {
         options.put(longName, option);
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, String value) throws ParseException {
-        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, value));
+    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required, String value) throws ParseException {
+        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, value));
+    }
+
+    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required) throws ParseException {
+        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, null));
+        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, false, null));
+    }
+
+    public void add(String shortName, String longName, boolean hasArg, Class type, String description, boolean required) throws ParseException {
+        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, null));
+        add(new Option(shortName, longName, hasArg, " ", type, String.class, description, false, null));
+    }
+
+    public void add(String shortName, String longName, boolean hasArg, String description, boolean required) throws ParseException {
+        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, required, null));
     }
 
     public void add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, null));
+        add(new Option(shortName, longName, hasArg, null, String.class, String.class, description, false, null));
     }
 
     public boolean has(String name) {
@@ -47,15 +59,11 @@ public class Options {
         return options.get(name);
     }
 
-    public int count() {
-        return (int) options.values().stream().distinct().count();
+    public List<Option> toList() {
+        return options.values().stream().toList();
     }
 
-    public List<Option> distinct() {
-        return options.values().stream().distinct().toList();
-    }
-
-    private void validate(Option option) throws ParseException {
+    public void validate(Option option) throws ParseException {
         String shortName = option.getShortName();
         String longName = option.getLongName();
         if (shortName == null || longName == null || shortName.isBlank() || longName.isBlank()) {
@@ -68,6 +76,17 @@ public class Options {
         Class subType = option.getSubType();
         if (subType != null && !TypeConverter.supports(subType)) {
             throw new ParseException(subType.getName() + " is not a supported option type");
+        }
+    }
+
+    public void checkRequired() throws ParseException {
+        for (Option option : options.values()) {
+            String name = option.getLongName();
+            String value = option.getValue();
+            boolean required = option.isRequired();
+            if (required && value == null) {
+                throw new ParseException("Option \"" + name + "\" is required");
+            }
         }
     }
 }
