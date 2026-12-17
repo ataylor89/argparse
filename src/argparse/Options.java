@@ -65,6 +65,10 @@ public class Options {
         return options.values().stream().distinct().toList();
     }
 
+    public boolean isEmpty() {
+        return options.isEmpty();
+    }
+
     private void validate(Option option) throws ParseException {
         String shortName = option.getShortName();
         String longName = option.getLongName();

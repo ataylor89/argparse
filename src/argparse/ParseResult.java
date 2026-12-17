@@ -115,25 +115,32 @@ public class ParseResult {
     public String toString() {
         StringBuilder builder = new StringBuilder();
         builder.append("Positional args\n");
-        for (int i = 0; i < positionalArgs.size(); i++) {
-            PositionalArg positionalArg = positionalArgs.get(i);
-            String value = positionalArg.getValue();
-            builder.append("Arg ").append(i).append(": ").append(value);
-            if (i + 1 < positionalArgs.size()) {
-                builder.append("\n");
+        if (positionalArgs.isEmpty()) {
+            builder.append("None\n");
+        }
+        else {
+            for (int i = 0; i < positionalArgs.size(); i++) {
+                PositionalArg positionalArg = positionalArgs.get(i);
+                String value = positionalArg.getValue();
+                builder.append("Arg " + i + ": " + value + "\n");
             }
         }
-        builder.append("\n\n").append("Options\n");
-        List<Option> optionList = options.toList();
-        int size = optionList.size();
-        for (int i = 0; i < size; i++) {
-            String name = optionList.get(i).getLongName();
-            String value = optionList.get(i).getValue();
-            builder.append(name).append(": ").append(value);
-            if (i + 1 < size) {
-                builder.append("\n");
-            }
-        };
+        builder.append("\nOptions\n");
+        if (options.isEmpty()) {
+            builder.append("None");
+        }
+        else {
+            List<Option> optionList = options.toList();
+            int size = optionList.size();
+            for (int i = 0; i < size; i++) {
+                String name = optionList.get(i).getLongName();
+                String value = optionList.get(i).getValue();
+                builder.append(name).append(": ").append(value);
+                if (i + 1 < size) {
+                    builder.append("\n");
+                }
+            };
+        }
         return builder.toString();
     }
 }
