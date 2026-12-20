@@ -57,36 +57,24 @@ public class Group {
         return policy;
     }
 
-    public boolean compliesWithPolicy() {
-        int numProvided = 0;
-        int numArguments = arguments.size();
+    public void checkPolicy() throws ParseException {
         switch (policy) {
             case REQUIRE_ONE_AND_ONLY_ONE:
-                for (Argument argument : arguments) {
-                    String value = argument.getValue();
-                    if (value != null) {
-                        numProvided++;
+                int numProvided = (int) arguments.stream().filter(a -> a.getValue() != null).count();
+                if (numProvided != 1) {
+                    StringBuilder builder = new StringBuilder();
+                    builder.append("One of the following arguments is required:\n");
+                    int groupSize = arguments.size();
+                    for (int i = 0; i < groupSize; i++) {
+                        Argument argument = arguments.get(i);
+                        builder.append("- " + argument.getName());
+                        if (i + 1 < groupSize) {
+                            builder.append("\n");
+                        }
                     }
+                    String errorMessage = builder.toString();
+                    throw new ParseException(errorMessage);
                 }
-                return numProvided == 1;
-            case REQUIRE_AT_MOST_ONE:
-                for (Argument argument : arguments) {
-                    String value = argument.getValue();
-                    if (value != null) {
-                        numProvided++;
-                    }
-                }
-                return numProvided <= 1;
-            case REQUIRE_ALL:
-                for (Argument argument : arguments) {
-                    String value = argument.getValue();
-                    if (value != null) {
-                        numProvided++;
-                    }
-                }
-                return numProvided == numArguments;
-            default:
-                return true;
         }
     }
 

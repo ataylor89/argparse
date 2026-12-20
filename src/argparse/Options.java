@@ -92,7 +92,7 @@ public class Options {
             String value = option.getValue();
             boolean required = option.isRequired();
             if (required && value == null) {
-                throw new ParseException("Option \"" + name + "\" is required");
+                throw new ParseException(name + " is required");
             }
         }
     }

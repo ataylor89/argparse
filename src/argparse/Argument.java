@@ -2,11 +2,20 @@ package argparse;
 
 public abstract class Argument {
 
+    protected String name;
     protected String description;
     protected boolean required;
     protected String value;
 
     protected Argument() {}
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
 
     public void setDescription(String description) {
         this.description = description;

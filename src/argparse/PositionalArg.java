@@ -61,7 +61,6 @@ public class PositionalArg extends Argument {
         return new Builder();
     }
 
-    private String name;
     private String delimiter;
     private Class type;
     private Class subType;
@@ -84,14 +83,6 @@ public class PositionalArg extends Argument {
         this.description = description;
         this.required = required;
         this.value = value;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public void setDelimiter(String delimiter) {

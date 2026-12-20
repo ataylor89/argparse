@@ -25,10 +25,7 @@ public class Groups {
 
     public void checkPolicies() throws ParseException {
         for (Group group : groups) {
-            if (!group.compliesWithPolicy()) {
-                String name = group.getName();
-                throw new ParseException("Group \"" + name + "\" does not comply with its policy");
-            }
+            group.checkPolicy();
         }
     }
 }

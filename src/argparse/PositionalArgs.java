@@ -80,7 +80,7 @@ public class PositionalArgs {
             String value = positionalArg.getValue();
             boolean required = positionalArg.isRequired();
             if (required && value == null) {
-                throw new ParseException("Positional arg \"" + name + "\" is required");
+                throw new ParseException(name + " is required");
             }
         }
     }

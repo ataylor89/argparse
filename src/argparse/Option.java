@@ -83,6 +83,7 @@ public class Option extends Argument {
     private Option(Builder builder) {
         this.shortName = builder.shortName;
         this.longName = builder.longName;
+        this.name = builder.longName;
         this.hasArg = builder.hasArg;
         this.delimiter = builder.delimiter;
         this.type = builder.type;
@@ -95,6 +96,7 @@ public class Option extends Argument {
     public Option(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required, String value) {
         this.shortName = shortName;
         this.longName = longName;
+        this.name = longName;
         this.hasArg = hasArg;
         this.delimiter = delimiter;
         this.type = type;
