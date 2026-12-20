@@ -6,6 +6,7 @@ import java.util.List;
 
 public class Group {
 
+    private String name;
     private Policy policy;
     private List<Argument> arguments;
 
@@ -16,21 +17,33 @@ public class Group {
         arguments = new ArrayList<>();
     }
 
-    public Group(Policy policy) {
+    public Group(String name) {
+        this();
+        this.name = name;
+    }
+
+    public Group(String name, Policy policy) {
+        this.name = name;
         this.policy = policy;
         arguments = new ArrayList<>();
     }
 
-    public Group(Argument ... args) {
-        policy = DEFAULT_POLICY;
-        arguments = new ArrayList<>();
+    public Group(String name, Argument ... args) {
+        this(name);
         Collections.addAll(arguments, args);
     }
     
-    public Group(Policy policy, Argument ... args) {
-        this.policy = policy;
-        arguments = new ArrayList<>();
+    public Group(String name, Policy policy, Argument ... args) {
+        this(name, policy);
         Collections.addAll(arguments, args);
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setPolicy(Policy policy) {

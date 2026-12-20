@@ -15,8 +15,8 @@ public class Groups {
         groups.add(group);
     }
 
-    public void addGroup(Policy policy, Argument ... arguments) {
-        groups.add(new Group(policy, arguments));
+    public void addGroup(String name, Policy policy, Argument ... arguments) {
+        groups.add(new Group(name, policy, arguments));
     }
 
     public List<Group> getGroups() {
@@ -26,7 +26,8 @@ public class Groups {
     public void checkPolicies() throws ParseException {
         for (Group group : groups) {
             if (!group.compliesWithPolicy()) {
-                throw new ParseException("An argument group does not comply with its policy");
+                String name = group.getName();
+                throw new ParseException("Group \"" + name + "\" does not comply with its policy");
             }
         }
     }

@@ -57,8 +57,8 @@ public class AddSubtract {
             options.add("b64", "base64", false, Boolean.class, "Base64 encoding/decoding");
             Option encryptFlag = options.add("e", "encrypt", false, Boolean.class, "Encrypt");
             Option decryptFlag = options.add("d", "decrypt", false, Boolean.class, "Decrypt");
-            groups.addGroup(Policy.REQUIRE_ONE_AND_ONLY_ONE, messageArg, inputfileOption);
-            groups.addGroup(Policy.REQUIRE_ONE_AND_ONLY_ONE, encryptFlag, decryptFlag);
+            groups.addGroup("message", Policy.REQUIRE_ONE_AND_ONLY_ONE, messageArg, inputfileOption);
+            groups.addGroup("direction", Policy.REQUIRE_ONE_AND_ONLY_ONE, encryptFlag, decryptFlag);
             ArgSpec argSpec = new ArgSpec(positionalArgs, options, groups);
             ParseResult result = parser.parse(argSpec, args);
             message = result.getPositionalArg(0);
