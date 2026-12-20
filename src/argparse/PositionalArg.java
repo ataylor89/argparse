@@ -2,12 +2,15 @@ package argparse;
 
 public class PositionalArg extends Argument {
 
-    public static class Builder extends Argument.Builder {
+    public static class Builder {
 
         private String name;
         private String delimiter;
         private Class type;
         private Class subType;
+        private String description;
+        private boolean required;
+        private String value;
 
         private Builder() {
             this.type = String.class;
@@ -31,6 +34,21 @@ public class PositionalArg extends Argument {
 
         public Builder subType(Class subType) {
             this.subType = subType;
+            return this;
+        }
+
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+
+        public Builder required(boolean required) {
+            this.required = required;
+            return this;
+        }
+
+        public Builder value(String value) {
+            this.value = value;
             return this;
         }
 
