@@ -1,16 +1,13 @@
 package argparse;
 
-public class PositionalArg {
+public class PositionalArg extends Argument {
 
-    public static class Builder {
+    public static class Builder extends Argument.Builder {
 
         private String name;
         private String delimiter;
         private Class type;
         private Class subType;
-        private String description;
-        private boolean required;
-        private String value;
 
         private Builder() {
             this.type = String.class;
@@ -37,21 +34,6 @@ public class PositionalArg {
             return this;
         }
 
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder required(boolean required) {
-            this.required = required;
-            return this;
-        }
-
-        public Builder value(String value) {
-            this.value = value;
-            return this;
-        }
-
         public PositionalArg build() {
             return new PositionalArg(this);
         }
@@ -65,9 +47,6 @@ public class PositionalArg {
     private String delimiter;
     private Class type;
     private Class subType;
-    private String description;
-    private boolean required;
-    private String value;
 
     private PositionalArg(Builder builder) {
         this.name = builder.name;
@@ -119,29 +98,5 @@ public class PositionalArg {
 
     public Class getSubType() {
         return subType;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setRequired(boolean required) {
-        this.required = required;
-    }
-
-    public boolean isRequired() {
-        return required;
-    }
-
-    public void setValue(String value) {
-        this.value = value;
-    }
-
-    public String getValue() {
-        return value;
     }
 }

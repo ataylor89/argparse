@@ -1,8 +1,8 @@
 package argparse;
 
-public class Option {
+public class Option extends Argument {
 
-    public static class Builder {
+    public static class Builder extends Argument.Builder {
 
         private String shortName;
         private String longName;
@@ -10,9 +10,6 @@ public class Option {
         private String delimiter;
         private Class type;
         private Class subType;
-        private String description;
-        private boolean required;
-        private String value;
 
         private Builder() {
             this.type = String.class;
@@ -49,21 +46,6 @@ public class Option {
             return this;
         }
 
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder required(boolean required) {
-            this.required = required;
-            return this;
-        }
-
-        public Builder value(String value) {
-            this.value = value;
-            return this;
-        }
-
         public Option build() {
             return new Option(this);
         }
@@ -79,9 +61,6 @@ public class Option {
     private String delimiter;
     private Class type;
     private Class subType;
-    private String description;
-    private boolean required;
-    private String value;
 
     private Option(Builder builder) {
         this.shortName = builder.shortName;
@@ -153,29 +132,5 @@ public class Option {
 
     public Class getSubType() {
         return subType;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setRequired(boolean required) {
-        this.required = required;
-    }
-
-    public boolean isRequired() {
-        return required;
-    }
-
-    public void setValue(String value) {
-        this.value = value;
-    }
-
-    public String getValue() {
-        return value;
     }
 }
