@@ -10,16 +10,19 @@ public class Group {
     private Policy policy;
     private List<Argument> arguments;
 
+    public static final String DEFAULT_NAME = "anonymous";
     public static final Policy DEFAULT_POLICY = Policy.NO_REQUIREMENTS;
 
     public Group() {
+        name = DEFAULT_NAME;
         policy = DEFAULT_POLICY;
         arguments = new ArrayList<>();
     }
 
     public Group(String name) {
-        this();
         this.name = name;
+        policy = DEFAULT_POLICY;
+        arguments = new ArrayList<>();
     }
 
     public Group(String name, Policy policy) {
