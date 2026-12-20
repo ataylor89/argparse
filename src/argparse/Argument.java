@@ -2,7 +2,7 @@ package argparse;
 
 public abstract class Argument {
 
-    public static abstract class Builder {
+    protected static abstract class Builder {
 
         public String description;
         public boolean required;
