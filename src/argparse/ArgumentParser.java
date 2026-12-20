@@ -39,7 +39,9 @@ public class ArgumentParser {
     public ParseResult parse(ArgSpec argSpec, String[] args) throws ParseException {
         PositionalArgs positionalArgs = argSpec.getPositionalArgs();
         Options options = argSpec.getOptions();
+        Groups groups = argSpec.getGroups();
         int index = 0;
+        int posArgIndex = 0;
         boolean skipNext = false;
         while (index < args.length) {
             if (args[index].startsWith("-")) {
@@ -56,8 +58,9 @@ public class ArgumentParser {
                 }
             }
             else {
-                if (index < positionalArgs.size()) {
-                    positionalArgs.get(index).setValue(args[index]);
+                if (posArgIndex < positionalArgs.size()) {
+                    positionalArgs.get(posArgIndex).setValue(args[index]);
+                    posArgIndex++;
                 }
                 else {
                     positionalArgs.add(args[index]);
@@ -71,6 +74,7 @@ public class ArgumentParser {
         }
         positionalArgs.checkRequired();
         options.checkRequired();
+        groups.checkPolicies();
         return new ParseResult(positionalArgs, options);
     }
 }

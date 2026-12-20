@@ -14,40 +14,41 @@ public class Options {
         defaultDelimiter = " ";
     }
 
-    public void add(Option option) throws ParseException {
+    public Option add(Option option) throws ParseException {
         validate(option);
         String shortName = option.getShortName();
         String longName = option.getLongName();
         options.put(shortName, option);
         options.put(longName, option);
+        return option;
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required, String value) throws ParseException {
-        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, value));
+    public Option add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required, String value) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, value));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, null));
+    public Option add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description, boolean required) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, required, null));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, false, null));
+    public Option add(String shortName, String longName, boolean hasArg, String delimiter, Class type, Class subType, String description) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, delimiter, type, subType, description, false, null));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, Class type, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, required, null));
+    public Option add(String shortName, String longName, boolean hasArg, Class type, String description, boolean required) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, required, null));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, false, null));
+    public Option add(String shortName, String longName, boolean hasArg, Class type, String description) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, defaultDelimiter, type, String.class, description, false, null));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String description, boolean required) throws ParseException {
-        add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, required, null));
+    public Option add(String shortName, String longName, boolean hasArg, String description, boolean required) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, required, null));
     }
 
-    public void add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
-        add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, false, null));
+    public Option add(String shortName, String longName, boolean hasArg, String description) throws ParseException {
+        return add(new Option(shortName, longName, hasArg, defaultDelimiter, String.class, String.class, description, false, null));
     }
 
     public boolean has(String name) {
@@ -91,7 +92,7 @@ public class Options {
             String value = option.getValue();
             boolean required = option.isRequired();
             if (required && value == null) {
-                throw new ParseException("Option \"" + name + "\" is required");
+                throw new ParseException(name + " is required");
             }
         }
     }

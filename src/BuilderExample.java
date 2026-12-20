@@ -53,20 +53,6 @@ public class BuilderExample {
                             .type(Boolean.class)
                             .description("Decrypt")
                             .build());
-            options.add(Option.builder()
-                            .shortName("h")
-                            .longName("help")
-                            .hasArg(false)
-                            .type(Boolean.class)
-                            .description("Help menu")
-                            .build());
-            options.add(Option.builder()
-                            .shortName("v")
-                            .longName("verbose")
-                            .hasArg(false)
-                            .type(Boolean.class)
-                            .description("Verbose mode")
-                            .build());
             ParseResult result = parser.parse(options, args);
             System.out.println(result);
         } catch (ParseException e) {
