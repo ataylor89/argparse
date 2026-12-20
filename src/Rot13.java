@@ -1,8 +1,13 @@
+import argparse.ArgSpec;
 import argparse.ArgumentParser;
+import argparse.Groups;
 import argparse.Option;
 import argparse.Options;
 import argparse.ParseException;
 import argparse.ParseResult;
+import argparse.Policy;
+import argparse.PositionalArg;
+import argparse.PositionalArgs;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -76,13 +81,18 @@ public class Rot13 {
         Boolean decrypt = null;
         try {
             ArgumentParser parser = new ArgumentParser();
+            PositionalArgs positionalArgs = new PositionalArgs();
             Options options = new Options();
-            options.add("i", "inputfile", true, "Path to input file");
+            Groups groups = new Groups();
+            PositionalArg messageArg = positionalArgs.add("message", "Message to be encrypted or decrypted");
+            Option inputfileOption = options.add("i", "inputfile", true, "Path to input file");
             options.add("o", "outputfile", true, "Path to output file");
             options.add("b64", "base64", false, Boolean.class, "Base64 encoding/decoding");
             options.add("e", "encrypt", false, Boolean.class, "Encrypt");
             options.add("d", "decrypt", false, Boolean.class, "Decrypt");
-            ParseResult result = parser.parse(options, args);
+            groups.addGroup("message", Policy.REQUIRE_ONE_AND_ONLY_ONE, messageArg, inputfileOption);
+            ArgSpec argSpec = new ArgSpec(positionalArgs, options, groups);
+            ParseResult result = parser.parse(argSpec, args);
             message = result.getPositionalArg(0);
             inputfile = result.getParsedOptionValue("inputfile");
             outputfile = result.getParsedOptionValue("outputfile");
@@ -93,11 +103,7 @@ public class Rot13 {
             System.out.println(e.getMessage());
             System.exit(1);
         }
-        if (message == null && inputfile == null) {
-            System.out.println("A message or an input file is required.");
-            System.exit(1);
-        }
-        if (message == null && inputfile != null) {
+        if (inputfile != null) {
             Path path = Path.of(inputfile);
             try {
                 message = Files.readString(path);
