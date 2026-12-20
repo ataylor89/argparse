@@ -62,17 +62,16 @@ public class Group {
             case REQUIRE_ONE_AND_ONLY_ONE:
                 int numProvided = (int) arguments.stream().filter(a -> a.getValue() != null).count();
                 if (numProvided != 1) {
-                    StringBuilder builder = new StringBuilder();
-                    builder.append("One of the following arguments is required:\n");
+                    StringBuilder errorMessage = new StringBuilder();
+                    errorMessage.append("One of the following arguments is required:\n");
                     int groupSize = arguments.size();
                     for (int i = 0; i < groupSize; i++) {
-                        builder.append("- " + arguments.get(i).getName());
+                        errorMessage.append("- " + arguments.get(i).getName());
                         if (i + 1 < groupSize) {
-                            builder.append("\n");
+                            errorMessage.append("\n");
                         }
                     }
-                    String errorMessage = builder.toString();
-                    throw new ParseException(errorMessage);
+                    throw new ParseException(errorMessage.toString());
                 }
         }
     }
