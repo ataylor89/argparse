@@ -66,8 +66,7 @@ public class Group {
                     builder.append("One of the following arguments is required:\n");
                     int groupSize = arguments.size();
                     for (int i = 0; i < groupSize; i++) {
-                        Argument argument = arguments.get(i);
-                        builder.append("- " + argument.getName());
+                        builder.append("- " + arguments.get(i).getName());
                         if (i + 1 < groupSize) {
                             builder.append("\n");
                         }
