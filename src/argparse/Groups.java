@@ -11,15 +11,15 @@ public class Groups {
         groups = new ArrayList<>();
     }
 
-    public void addGroup(Group group) {
+    public void add(Group group) {
         groups.add(group);
     }
 
-    public void addGroup(String name, Policy policy, Argument ... arguments) {
+    public void add(String name, Policy policy, Argument ... arguments) {
         groups.add(new Group(name, policy, arguments));
     }
 
-    public List<Group> getGroups() {
+    public List<Group> get() {
         return groups;
     }
 

@@ -90,7 +90,7 @@ public class Rot13 {
             options.add("b64", "base64", false, Boolean.class, "Base64 encoding/decoding");
             options.add("e", "encrypt", false, Boolean.class, "Encrypt");
             options.add("d", "decrypt", false, Boolean.class, "Decrypt");
-            groups.addGroup("message", Policy.REQUIRE_ONE_AND_ONLY_ONE, messageArg, inputfileOption);
+            groups.add("message", Policy.REQUIRE_ONE_AND_ONLY_ONE, messageArg, inputfileOption);
             ArgSpec argSpec = new ArgSpec(positionalArgs, options, groups);
             ParseResult result = parser.parse(argSpec, args);
             message = result.getPositionalArg(0);
