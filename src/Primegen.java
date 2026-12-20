@@ -1,8 +1,11 @@
+import argparse.ArgSpec;
 import argparse.ArgumentParser;
 import argparse.Option;
 import argparse.Options;
 import argparse.ParseException;
 import argparse.ParseResult;
+import argparse.PositionalArg;
+import argparse.PositionalArgs;
 import java.io.IOException;
 /* I want to use ceil as shorthand for Math.ceil, and log as shorthand for Math.log */
 import static java.lang.Math.ceil;
@@ -91,25 +94,24 @@ public class Primegen {
     }
 
     public static void main(String[] args) {
-        Integer count = null;
+        Integer number = null;
         String outputfile = null;
         try {
             ArgumentParser parser = new ArgumentParser();
+            PositionalArgs positionalArgs = new PositionalArgs();
             Options options = new Options();
+            positionalArgs.add("number", Integer.class, "The number of primes to generate", true);
             options.add("o", "outputfile", true, "Path to output file");
-            ParseResult result = parser.parse(options, args);
-            count = Integer.parseInt(result.getPositionalArg(0));
+            ArgSpec argSpec = new ArgSpec(positionalArgs, options);
+            ParseResult result = parser.parse(argSpec, args);
+            number = result.getParsedPositionalArg(0);
             outputfile = result.getParsedOptionValue("outputfile");
-        } catch (ParseException|NumberFormatException e) {
+        } catch (ParseException e) {
             System.out.println(e.getMessage());
             System.exit(1);
         }
-        if (count == null) {
-            System.out.println("Missing a positional argument");
-            System.exit(1);
-        }
         Primegen primegen = new Primegen();
-        List<Integer> primes = primegen.generate(count);
+        List<Integer> primes = primegen.generate(number);
         /*
          * A stream, in Java, is "a sequence of elements from a source that supports aggregate operations".
          * (Source: https://www.oracle.com/technical-resources/articles/java/ma14-java-se-8-streams.html)

@@ -27,6 +27,7 @@ public class ArgSpec {
     public ArgSpec(PositionalArgs positionalArgs, Options options) {
         this.positionalArgs = positionalArgs;
         this.options = options;
+        groups = new Groups();
     }
 
     public ArgSpec(PositionalArgs positionalArgs, Options options, Groups groups) {

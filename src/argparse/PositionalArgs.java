@@ -43,6 +43,10 @@ public class PositionalArgs {
         return add(new PositionalArg(name, defaultDelimiter, type, String.class, description, false, null));
     }
 
+    public PositionalArg add(String name, String description, boolean required) throws ParseException {
+        return add(new PositionalArg(name, defaultDelimiter, String.class, String.class, description, required, null));
+    }
+
     public PositionalArg add(String name, String description) throws ParseException {
         return add(new PositionalArg(name, defaultDelimiter, String.class, String.class, description, false, null));
     }
