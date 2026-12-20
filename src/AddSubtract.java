@@ -92,7 +92,7 @@ public class AddSubtract {
                 output = encrypt(message, key);
             }
         }
-        if (decrypt) {
+        else {
             if (base64) {
                 byte[] buffer = Base64.getDecoder().decode(message.getBytes());
                 String decoded = new String(buffer);
