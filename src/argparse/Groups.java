@@ -15,6 +15,10 @@ public class Groups {
         groups.add(group);
     }
 
+    public void addGroup(Policy policy, Argument ... arguments) {
+        groups.add(new Group(policy, arguments));
+    }
+
     public List<Group> getGroups() {
         return groups;
     }
