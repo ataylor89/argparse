@@ -9,7 +9,7 @@ public class Group {
     private Policy policy;
     private List<Argument> arguments;
 
-    public static final Policy DEFAULT_POLICY = Policy.REQUIRE_NONE;
+    public static final Policy DEFAULT_POLICY = Policy.NO_REQUIREMENTS;
 
     public Group() {
         policy = DEFAULT_POLICY;
