@@ -1,10 +1,12 @@
-# Glossary of terms
+# Computer science vocabulary
 
 ## Introduction
 
-I thought it would help to compile a glossary of terms.
+I wanted to define some important words in computer science.
 
-## Glossary
+I plan to update this document, and add to it, over time.
+
+## Computer science vocabulary
 
 | Term | Definition | Examples |
 | ---- | ---------- | -------- |
